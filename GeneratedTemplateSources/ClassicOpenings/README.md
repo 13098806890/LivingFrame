@@ -15,6 +15,5 @@ Generated visual template artwork for the LivingFrame project. Put future genera
 
 - `photo-frame`: ornate antique walnut and gold photo frames with a rectangular transparent portrait opening and transparent space outside the frame.
 - `newspaper-front`: aged newspaper front pages with a rectangular transparent portrait opening, letterpress headlines and editorial columns.
-- `wizarding-academy`: original midnight-blue and gold celestial portrait frames with stars, moon phases and alchemical ornament. The design uses generic magical motifs rather than franchise logos or characters.
 
 Each family is provided in `16x9`, `1x1`, and `3x4` ratios. Keep the portrait window rectangular and truly transparent, and adapt its placement and surrounding composition to the aspect ratio.

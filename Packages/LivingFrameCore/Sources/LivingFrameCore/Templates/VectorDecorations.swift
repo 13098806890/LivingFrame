@@ -850,21 +850,6 @@ public struct DecorationRenderer {
             isFrameSequence: false, frameCount: 1
         ),
         StickerDefinition(
-            id: "sticker-template-wizarding-academy-16x9", name: "Wizarding Academy · 16:9", category: .classicTemplate,
-            resourceName: "wizarding-academy-16x9", resourceExtension: "png",
-            isFrameSequence: false, frameCount: 1
-        ),
-        StickerDefinition(
-            id: "sticker-template-wizarding-academy-1x1", name: "Wizarding Academy · 1:1", category: .classicTemplate,
-            resourceName: "wizarding-academy-1x1", resourceExtension: "png",
-            isFrameSequence: false, frameCount: 1
-        ),
-        StickerDefinition(
-            id: "sticker-template-wizarding-academy-3x4", name: "Wizarding Academy · 3:4", category: .classicTemplate,
-            resourceName: "wizarding-academy-3x4", resourceExtension: "png",
-            isFrameSequence: false, frameCount: 1
-        ),
-        StickerDefinition(
             id: "sticker-template-halloween-ghost-parade-1x1", name: "Ghost Parade · 1:1", category: .classicTemplate,
             resourceName: "halloween-ghost-parade", resourceExtension: "png",
             isFrameSequence: false, frameCount: 1

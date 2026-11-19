@@ -124,9 +124,6 @@ final class StickerCatalogTests: XCTestCase {
             "sticker-template-newspaper-front-16x9",
             "sticker-template-newspaper-front-1x1",
             "sticker-template-newspaper-front-3x4",
-            "sticker-template-wizarding-academy-16x9",
-            "sticker-template-wizarding-academy-1x1",
-            "sticker-template-wizarding-academy-3x4"
         ])
         XCTAssertTrue(templates.allSatisfy { $0.frameCount == 1 && $0.resourceExtension == "png" })
 
