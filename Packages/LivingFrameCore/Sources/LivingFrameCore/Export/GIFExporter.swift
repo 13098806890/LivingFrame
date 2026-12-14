@@ -115,9 +115,12 @@ public struct GIFExporter {
         var memory = ExportMemoryDiagnostics(exporter: "GIF", frameCount: frameCount)
         memory.log("start")
 
+        // GIF frames are 8-bit palette images. Normalize every composed frame
+        // through sRGB before ImageIO quantizes it, so wide-gamut/video sources
+        // don't get their original channel values mislabeled as sRGB.
         let renderContext = CIContext(options: [
-            .workingColorSpace: NSNull(),
-            .outputColorSpace: NSNull(),
+            .workingColorSpace: CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!,
+            .outputColorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
             .cacheIntermediates: false
         ])
         let renderer = CompositionRenderer(

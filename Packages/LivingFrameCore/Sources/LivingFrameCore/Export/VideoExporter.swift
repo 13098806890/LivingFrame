@@ -119,6 +119,7 @@ public struct VideoExporter {
 
         let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
         let codec: AVVideoCodecType = format == .h264 ? .h264 : .hevcWithAlpha
+        var exportColorSpace = await CompositionExportColorSpace.resolve(for: composition)
         // HEVC-alpha 通过 codec 本身启用透明编码；不要传入 muxa 不支持的
         // VideoToolbox compression properties（会在 input 初始化时抛 NSException）。
         let compressionProperties: [String: Any] = [
@@ -129,12 +130,20 @@ public struct VideoExporter {
                 format: format
             )
         ]
-        let videoSettings: [String: Any] = [
+        var videoSettings: [String: Any] = [
             AVVideoCodecKey: codec,
             AVVideoWidthKey: width,
             AVVideoHeightKey: height,
             AVVideoCompressionPropertiesKey: compressionProperties
         ]
+        if let exportColorSpace {
+            videoSettings[AVVideoColorPropertiesKey] = exportColorSpace.profile.avVideoColorProperties
+        }
+        if exportColorSpace != nil,
+           !writer.canApply(outputSettings: videoSettings, forMediaType: .video) {
+            videoSettings.removeValue(forKey: AVVideoColorPropertiesKey)
+            exportColorSpace = nil
+        }
         guard writer.canApply(outputSettings: videoSettings, forMediaType: .video) else {
             LogStore.log("VideoExporter: unsupported output settings codec=\(codec.rawValue) size=\(width)x\(height)")
             throw ExportError.renderFailed
@@ -163,12 +172,18 @@ public struct VideoExporter {
         writer.startSession(atSourceTime: .zero)
 
         // 导出用软件渲染，避免 CIContext GPU 工作与 VideoToolbox 编码器争用导致 writer 卡死
-        let renderContext = CIContext(options: [
-            .workingColorSpace: NSNull(),
-            .outputColorSpace: NSNull(),
+        var contextOptions: [CIContextOption: Any] = [
             .useSoftwareRenderer: true,
             .cacheIntermediates: false
-        ])
+        ]
+        if let exportColorSpace {
+            contextOptions[.workingColorSpace] = exportColorSpace.profile.workingColorSpace
+            contextOptions[.outputColorSpace] = exportColorSpace.profile.colorSpace
+        } else {
+            contextOptions[.workingColorSpace] = NSNull()
+            contextOptions[.outputColorSpace] = NSNull()
+        }
+        let renderContext = CIContext(options: contextOptions)
         let renderer = CompositionRenderer(context: renderContext, exportWatermark: watermark)
         defer {
             renderContext.clearCaches()

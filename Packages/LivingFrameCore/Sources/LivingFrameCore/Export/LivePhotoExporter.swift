@@ -14,14 +14,6 @@ public struct LivePhotoExporter {
         public let assetIdentifier: String
     }
 
-    /// 导出用软件渲染，避免 CIContext GPU 工作与 VideoToolbox 编码器争用导致 writer 卡死
-    private let context = CIContext(options: [
-        .workingColorSpace: NSNull(),
-        .outputColorSpace: NSNull(),
-        .useSoftwareRenderer: true,
-        .cacheIntermediates: false
-    ])
-
     public init() {}
 
     /// Mirrors the export's fixed H.264 target bitrate and duration limit.
@@ -72,10 +64,14 @@ public struct LivePhotoExporter {
         try? FileManager.default.removeItem(at: url)
         let start = Date()
         let assetID = UUID().uuidString
+        var exportColorSpace = await CompositionExportColorSpace.resolve(
+            for: composition,
+            durationLimit: duration
+        )
         LogStore.log("xdz.livephoto.exporter start size=\(width)x\(height) frames=\(frameCount) assetID=\(assetID) url=\(url.path)")
 
         let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
-        let videoSettings: [String: Any] = [
+        var videoSettings: [String: Any] = [
             AVVideoCodecKey: AVVideoCodecType.h264,
             AVVideoWidthKey: width,
             AVVideoHeightKey: height,
@@ -83,6 +79,26 @@ public struct LivePhotoExporter {
                 AVVideoAverageBitRateKey: 6_000_000
             ]
         ]
+        if let exportColorSpace {
+            videoSettings[AVVideoColorPropertiesKey] = exportColorSpace.profile.avVideoColorProperties
+        }
+        if exportColorSpace != nil,
+           !writer.canApply(outputSettings: videoSettings, forMediaType: .video) {
+            videoSettings.removeValue(forKey: AVVideoColorPropertiesKey)
+            exportColorSpace = nil
+        }
+        var contextOptions: [CIContextOption: Any] = [
+            .useSoftwareRenderer: true,
+            .cacheIntermediates: false
+        ]
+        if let exportColorSpace {
+            contextOptions[.workingColorSpace] = exportColorSpace.profile.workingColorSpace
+            contextOptions[.outputColorSpace] = exportColorSpace.profile.colorSpace
+        } else {
+            contextOptions[.workingColorSpace] = NSNull()
+            contextOptions[.outputColorSpace] = NSNull()
+        }
+        let context = CIContext(options: contextOptions)
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)
         videoInput.expectsMediaDataInRealTime = false
         guard writer.canAdd(videoInput) else {
@@ -228,7 +244,7 @@ public struct LivePhotoExporter {
                 ))
                 let ci = normalized.composited(over: white)
                 context.render(ci, to: buffer, bounds: outputRect, colorSpace: nil)
-                let firstFrameCover = index == 0 ? jpegData(from: ci, assetID: assetID) : nil
+                let firstFrameCover = index == 0 ? jpegData(from: ci, assetID: assetID, context: context) : nil
                 let time = CMTime(value: CMTimeValue(index), timescale: CMTimeScale(composition.fps))
                 guard adaptor.append(buffer, withPresentationTime: time) else {
                     LogStore.log("xdz.livephoto.exporter append failed index=\(index)/\(frameCount) status=\(writer.status.rawValue) error=\(String(describing: writer.error))")
@@ -419,7 +435,7 @@ public struct LivePhotoExporter {
     }
 
     /// 封面 JPEG：写入 EXIF MakerApple 的 AssetIdentifier（key "17"），与视频轨配对
-    private func jpegData(from ci: CIImage, assetID: String) -> Data? {
+    private func jpegData(from ci: CIImage, assetID: String, context: CIContext) -> Data? {
         guard let image = context.createCGImage(ci, from: ci.extent) else {
             LogStore.log("xdz.livephoto.exporter create cover CGImage failed")
             return nil

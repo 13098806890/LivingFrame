@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIFBloom 1.10 商店文案优化审阅</title>
+<style>
+:root{color-scheme:light;--ink:#17232d;--muted:#63717d;--line:#d9e0e5;--paper:#f4f7f8;--accent:#d65b37;--soft:#fff2ec;--green:#1c6a4a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:42px 24px 72px}header{padding:30px 34px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 36px #152d3b0b}.eyebrow{margin:0 0 8px;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-.03em}.lead{font-size:18px;max-width:800px;color:#44545f;margin:0}
+.status{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:#46545e;font-size:13px;background:#fbfcfc}.pill.good{color:var(--green);border-color:#b5d5c6;background:#f0faf4}
+section.block{margin-top:28px;background:white;border:1px solid var(--line);border-radius:18px;padding:24px 28px}h2{font-size:22px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}p{margin:8px 0}ul{padding-left:22px;margin:10px 0}li+li{margin-top:7px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.card{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fcfdfd}.card b{display:block;margin-bottom:6px}.card span{color:var(--muted);font-size:14px}.note{border-left:4px solid var(--accent);background:var(--soft);padding:13px 16px;border-radius:0 10px 10px 0;margin-top:16px}
+.locale{border:1px solid var(--line);border-radius:14px;background:white;margin:10px 0;overflow:hidden}summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}summary::-webkit-details-marker{display:none}summary:after{content:"＋";margin-left:auto;color:var(--accent);font-size:18px}details[open] summary:after{content:"−"}.locale-name{font-weight:700;min-width:140px}code{font-size:12px;color:#586875;background:#f1f4f6;padding:3px 6px;border-radius:5px}.counts{color:var(--muted);font-size:12px}.fields{border-top:1px solid var(--line);padding:8px 18px 16px}.fields section{padding:13px 0;border-bottom:1px solid #edf0f2}.fields section:last-child{border:0}small{font-weight:500;color:var(--muted);margin-left:5px}.arrow{display:block;color:var(--accent);font-weight:700;margin:5px 0}.copy{overflow-wrap:anywhere}.muted,.hint{color:var(--muted);font-size:13px}.hint{font-style:italic}.footer{font-size:13px;color:var(--muted)}a{color:#1b5d85}@media(max-width:760px){main{padding:18px 12px 44px}header,section.block{padding:20px}.grid{grid-template-columns:1fr}.locale-name{min-width:auto}.counts{width:100%}}
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">GIFBloom · App Store · 1.10 本地候选</p>
+<h1>把商店页面先讲清楚，再谈关键词</h1>
+<p class="lead">本轮结合 2026-12-01 在 AsoBeast 中看到的 GIFBloom 概览，准备 17 个商店语言的文案候选。28 天数据确认搜索曝光明显下滑、转化也走弱；美国区副标题与关键词因此针对最大可赢差距“stickers”调整，其余市场保留本地 1.09 候选中的语言词。</p>
+<div class="status"><span class="pill good">17 个 App Store 语言已覆盖</span><span class="pill">名称 ≤30 字符</span><span class="pill">副标题 ≤30 字符</span><span class="pill">关键词 ≤100 UTF-8 字节</span><span class="pill">宣传文本 ≤170 字符</span><span class="pill">未上传 ASC</span></div>
+</header>
+<section class="block"><h2>本轮建议与落地内容</h2>
+<div class="grid">
+<div class="card"><b>1. 用当前最大关键词缺口指导美国页</b><span>AsoBeast 报告最大的可赢差距是 stickers；美国副标题改为 Video Cutouts &amp; Stickers，名称继续保留 GIF Maker 品类词。</span></div>
+<div class="card"><b>2. 首段先说独特工作流</b><span>描述首段明确输入、核心编辑方式和导出结果，让用户不展开长描述也能理解产品。</span></div>
+<div class="card"><b>3. 宣传文本改为常青主张</b><span>移除上一版本“新增 4 款字体”的临时更新文案，改为介绍动态抠图、合成和导出价值，服务页面理解与转化，不把宣传文本当作搜索排名字段。</span></div>
+</div>
+<div class="note"><b>数据边界：</b>以下数据来自 AsoBeast 的 2026-12-01 概览，商店漏斗覆盖截至 2026-11-28 的最近 28 个完整日，并与前 28 日比较。当前可见的是全市场汇总和少量关键词行动摘要，没有逐市场漏斗导出，也没有“关键词字段 3 项商店规则问题”的逐条说明；因此报告不推断这些规则问题的具体原因。</div>
+</section>
+<section class="block"><h2>AsoBeast 数据摘要与判断</h2>
+<p class="footer">应用：GIFBloom: GIF Maker · 快照：2026-12-01 · Store funnel：All markets，最近 28 个完整日截至 2026-11-28</p>
+<div class="grid">
+<div class="card"><b>曝光与页面浏览</b><span>展示 845，较前 28 日下降 54%；搜索贡献 89% 展示。产品页浏览 44，下降 23%。</span></div>
+<div class="card"><b>下载意向与转化</b><span>Get Taps 14，下降 71%；转化率 2.0%，下降 36%。最近 7 日产品页浏览回升 83%，Get Taps 仍下降 25%，转化率回升 21%，属于早期改善信号，尚不能确认趋势反转。</span></div>
+<div class="card"><b>搜索可见度与排名</b><span>Share of voice 11.6%，近 7 日变化 -65.1；非品牌可见度 4.3%，变化 -50.2。追踪 1,099 个词，58 个在前 10，959 个未排名；“gif maker”和“cutouts”当前都低于 200 名。</span></div>
+<div class="card"><b>最大关键词差距</b><span>共有 56 个可赢差距；最大项是 stickers，Sticker Maker Studio 排第 2，GIFBloom 未排名。美国区 1.10 副标题因此改为 Video Cutouts &amp; Stickers。</span></div>
+<div class="card"><b>评分信号</b><span>美国区 1.0 星、1 条评分；中国区 5.0 星、2 条评分；合计 3 条评分，平均 3.7 星。需要先查看美国唯一一条评分内容，再决定是否存在产品体验问题。</span></div>
+<div class="card"><b>关键词字段警报</b><span>AsoBeast 标出高优先级行动：关键词字段有 3 项商店规则问题。可见概览没有逐项原因；本轮只清理文案中可确认的标题/副标题重复词，不宣称已解决全部 3 项。</span></div>
+</div>
+<div class="note"><b>判断：</b>下滑同时发生在搜索曝光和转化端。展示量下跌、搜索占比高、非品牌可见度下行和大量未排名词，说明获客对搜索依赖高且自然覆盖弱；Get Taps 下跌幅度又大于产品页浏览，2.0% 转化率也走低，页面说服力同样需要优化。最近 7 日浏览反弹，说明不要仅凭 28 日比较把它判定为持续恶化。</div>
+<p>本轮英文关键词移除与名称重复的 GIF，并让最大可赢词 stickers 落在副标题；新增 Live Photo 作为关键词补足。AsoBeast 同时列出 quitar fondo、rimuovi sfondo、stiker、GIF 만들기、çıkartma 等语言机会。报告中的西班牙语、意大利语、印尼语、韩语和土耳其语 1.10 本地字段已保留对应表达；AsoBeast 该机会面板按 home listing 判断，不等于这些词已在各市场产生排名。</p>
+</section>
+<section class="block"><h2>建议但未在本轮修改</h2>
+<ul>
+<li><b>截图首屏：</b>建议前三张依次展示“视频人物抠图前后”“多层动态合成”“GIF / 透明视频导出”；截图属于 <code>fastlane/screenshots</code>，不在本次文案改动范围内。</li>
+<li><b>最低系统版本：</b>对照 1.05 前后的部署目标和下滑日期，确认 iOS 18 门槛是否影响了可安装人群；本轮没有改工程设置。</li>
+<li><b>评分积累：</b>可在用户成功导出后考虑请求真实评分；不要购买或诱导好评。本轮没有改 App 内流程。</li>
+<li><b>1.10 更新说明：</b>本地 1.10 尚无已确认的版本功能清单，因此没有复制过期的 1.07 更新说明。确认 1.10 实际功能后再补齐各语言 <code>release_notes.txt</code>。</li>
+</ul>
+<p class="footer">文案候选未经各地区母语者最终校对。长度按 Unicode 字符数预检；Apple 对名称、副标题和宣传文本的上限分别为 30、30、170 个字符；App Store Connect 字段参考将关键词限制写为 100 字节。本轮关键词按 UTF-8 字节上限做保守检查。提交前仍应在 App Store Connect 检查各语言字段及本地化呈现。</p>
+<p class="footer">参考：<a href="https://developer.apple.com/app-store/product-page/">Apple Product Page 指南</a> · <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information">App Store Connect 字段限制</a> · <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information">版本信息字段</a></p>
+</section>
+<section class="block"><h2>17 个语言逐项对照</h2>
+<p class="footer">名称和关键词以本地 1.08 为对照；1.10 名称/关键词从现有 1.09 草稿沿用。其他字段显示 1.08 → 1.10。展开语言查看全文。</p>
+<details class="locale">
+      <summary><span class="locale-name">阿拉伯语（沙特）</span><code>ar-SA</code><span class="counts">名称 18/30 · 副标题 24/30 · 关键词 42 字 / 78 B · 宣传文本 116/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: صانع GIF<span class="arrow">→</span>GIFBloom: صانع GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>ملصقات وGIF وLive Photo<span class="arrow">→</span>قصاصات فيديو وLive Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">تحويل صيغ,صورة متحركة,ملصقات,مونتاج,قصاصات<span class="arrow">→</span>تحويل صيغ,صورة متحركة,ملصقات,مونتاج,قصاصات</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>امنح كلماتك طابعًا مميزًا مع أربعة خطوط جديدة، واكتب النصوص وعدّلها مباشرةً على لوحة الرسم.<span class="arrow">→</span>حوّل الأشخاص في الفيديو وLive Photo إلى قصاصات متحركة، وأضف الخلفيات والملصقات والنصوص، ثم صدّر GIF أو فيديو شفافًا.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>حوّل مقاطع الفيديو وLive Photo إلى قصاصات متحركة لصنع ملصقات GIF ومشاهدك الخاصة، ثم شاركها عبر واتساب وتطبيقات أخرى.<span class="arrow">→</span>حوّل الأشخاص في الفيديو وLive Photo إلى قصاصات متحركة. أضف الخلفيات والملصقات والنصوص، ثم صدّر عملك كـ GIF أو فيديو أو Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">德语</span><code>de-DE</code><span class="counts">名称 24/30 · 副标题 27/30 · 关键词 82 字 / 83 B · 宣传文本 151/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: GIF-Ersteller<span class="arrow">→</span>GIFBloom: GIFs erstellen</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Sticker, Live Photos &amp; GIFs<span class="arrow">→</span>Video-Cutouts &amp; Live Photos</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">Formate umwandeln,Fotoanimation,Sticker,Collage,Hintergrund entfernen,Porträt,Loop<span class="arrow">→</span>Formate umwandeln,Fotoanimation,Sticker,Collage,Hintergrund entfernen,Porträt,Loop</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Verleih deinen Ideen Charakter: mit vier neuen Schriftarten und Textbearbeitung direkt auf der Leinwand.<span class="arrow">→</span>Stelle Personen aus Videos oder Live Photos frei. Gestalte animierte Szenen mit Hintergründen, Stickern und Text und exportiere sie als GIF oder Video.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Verwandle Videos und Live Photos in animierte Freisteller für GIF-Sticker und eigene bewegte Szenen, die du über WhatsApp und andere Messenger teilen kannst.<span class="arrow">→</span>Stelle Personen aus Videos oder Live Photos frei und verwandle sie in animierte Cutouts. Kombiniere sie mit Hintergründen, Stickern und Text und exportiere dein Werk als GIF, Video oder Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">英语（美国）</span><code>en-US</code><span class="counts">名称 19/30 · 副标题 27/30 · 关键词 84 字 / 84 B · 宣传文本 127/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: GIF Maker<span class="arrow">→</span>GIFBloom: GIF Maker</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Stickers, Live Photos, Cutouts<span class="arrow">→</span>Video Cutouts &amp; Live Photos</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">format converter,GIF,photo animation,transparent,stickers,background remover,collage<span class="arrow">→</span>format converter,GIF,photo animation,transparent,stickers,background remover,collage</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Give your words more character with four expressive fonts. Add and edit text right on your canvas.<span class="arrow">→</span>Turn people in videos or Live Photos into animated cutouts. Add backgrounds, stickers, and text, then export as a GIF or video.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>GIFBloom is a person cutout and GIF maker for iPhone. Turn a video or Live Photo into a moving cutout, then build an animated photo scene with backgrounds, stickers, and text. Export and share the result through WhatsApp, Instagram, iMessage, and other apps.<span class="arrow">→</span>Turn people in videos or Live Photos into animated cutouts. Compose them with backgrounds, stickers, and text, then export your creation as a GIF, video, or Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">西班牙语</span><code>es-ES</code><span class="counts">名称 24/30 · 副标题 30/30 · 关键词 85 字 / 86 B · 宣传文本 119/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: Crear GIF<span class="arrow">→</span>GIFBloom: Creador de GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Live Photo, stickers y recorte<span class="arrow">→</span>Recortes de vídeo y Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">convertir formatos,foto animada,stickers,quitar fondo,collage,marcos,retratos,edición<span class="arrow">→</span>convertir formatos,foto animada,stickers,quitar fondo,collage,marcos,retratos,edición</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Dale más personalidad a tus creaciones con cuatro fuentes nuevas y edita el texto directamente en el lienzo.<span class="arrow">→</span>Extrae personas de vídeos o Live Photos y crea escenas animadas con fondos, stickers y texto. Exporta como GIF o vídeo.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Convierte vídeos y Live Photos en recortes animados para crear GIFs y stickers personalizados, y compártelos por WhatsApp y otras aplicaciones.<span class="arrow">→</span>Extrae personas de vídeos o Live Photos para crear recortes animados. Combínalos con fondos, stickers y texto, y exporta tu creación como GIF, vídeo o Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">法语</span><code>fr-FR</code><span class="counts">名称 26/30 · 副标题 28/30 · 关键词 76 字 / 77 B · 宣传文本 155/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom : Créateur GIF<span class="arrow">→</span>GIFBloom : Créateur de GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Live Photo, stickers, découpe<span class="arrow">→</span>Détourage vidéo &amp; Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">convertisseur formats,photo animée,stickers,collage,portrait,retouche,cadres<span class="arrow">→</span>convertisseur formats,photo animée,stickers,collage,portrait,retouche,cadres</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Donnez du style à vos créations avec quatre nouvelles polices et modifiez le texte directement sur le canevas.<span class="arrow">→</span>Détourez des personnes dans vos vidéos ou Live Photos. Créez des scènes animées avec des fonds, des stickers et du texte, puis exportez en GIF ou en vidéo.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Transformez des vidéos et des Live Photos en détourages animés pour créer des GIF et stickers personnalisés, puis partagez-les via WhatsApp et d&#x27;autres applications.<span class="arrow">→</span>Détourez des personnes dans vos vidéos ou Live Photos pour créer des éléments animés. Composez des scènes avec des fonds, des stickers et du texte, puis exportez en GIF, en vidéo ou en Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">印地语</span><code>hi</code><span class="counts">名称 19/30 · 副标题 26/30 · 关键词 35 字 / 97 B · 宣传文本 128/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: GIF मेकर<span class="arrow">→</span>GIFBloom: GIF बनाएं</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>स्टिकर, GIF और Live Photo<span class="arrow">→</span>वीडियो कटआउट और Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">फ़ॉर्मेट कन्वर्टर,GIF,स्टिकर,पारदर्शी,फोटो,कोलाज<span class="arrow">→</span>फ़ॉर्मेट कन्वर्टर,GIF,स्टिकर,पारदर्शी,फोटो,कोलाज</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>चार नए आकर्षक फ़ॉन्ट के साथ अपने शब्दों को खास बनाएँ। कैनवास पर ही टेक्स्ट जोड़ें और संपादित करें।<span class="arrow">→</span>वीडियो या Live Photo से लोगों के कटआउट बनाएँ। बैकग्राउंड, स्टिकर और टेक्स्ट जोड़ें, फिर GIF या वीडियो के रूप में एक्सपोर्ट करें।</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>वीडियो और Live Photo से एनिमेटेड कटआउट बनाकर अपने GIF स्टिकर और चलते हुए दृश्य बनाएँ, फिर उन्हें WhatsApp और अन्य ऐप्स पर शेयर करें।<span class="arrow">→</span>वीडियो या Live Photo से लोगों के एनिमेटेड कटआउट बनाएँ। बैकग्राउंड, स्टिकर और टेक्स्ट के साथ दृश्य सजाएँ, फिर GIF, वीडियो या Live Photo के रूप में एक्सपोर्ट करें।</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">印尼语</span><code>id</code><span class="counts">名称 21/30 · 副标题 27/30 · 关键词 82 字 / 82 B · 宣传文本 127/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: Pembuat GIF<span class="arrow">→</span>GIFBloom: Pembuat GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Stiker, Live Photo, potong<span class="arrow">→</span>Potongan Video &amp; Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">konversi format,animasi,kolase,stiker bergerak,potret,edit foto,background remover<span class="arrow">→</span>konversi format,animasi,kolase,stiker bergerak,potret,edit foto,background remover</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Beri sentuhan khas pada kreasi Anda dengan empat font baru. Tambahkan dan edit teks langsung di kanvas.<span class="arrow">→</span>Buat potongan orang bergerak dari video atau Live Photo. Tambahkan latar, stiker, dan teks, lalu ekspor sebagai GIF atau video.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Ubah video dan Live Photo menjadi potongan bergerak untuk membuat GIF dan stiker animasi Anda sendiri, lalu bagikan melalui WhatsApp dan aplikasi lain.<span class="arrow">→</span>Buat potongan orang bergerak dari video atau Live Photo. Susun dengan latar, stiker, dan teks, lalu ekspor kreasi Anda sebagai GIF, video, atau Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">意大利语</span><code>it</code><span class="counts">名称 18/30 · 副标题 26/30 · 关键词 87 字 / 87 B · 宣传文本 122/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: Crea GIF<span class="arrow">→</span>GIFBloom: Crea GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Live Photo, adesivi e ritagli<span class="arrow">→</span>Ritagli video e Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">conversione formati,foto animate,sticker,collage,montaggio,ritratti,rimuovi sfondo,loop<span class="arrow">→</span>conversione formati,foto animate,sticker,collage,montaggio,ritratti,rimuovi sfondo,loop</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Dai più carattere alle tue creazioni con quattro nuovi font e modifica il testo direttamente sulla tela.<span class="arrow">→</span>Ritaglia le persone da video o Live Photo. Crea scene animate con sfondi, adesivi e testo, poi esportale come GIF o video.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Trasforma video e Live Photo in ritagli animati per creare GIF e sticker personalizzati, poi condividili tramite WhatsApp e altre app.<span class="arrow">→</span>Ritaglia le persone da video o Live Photo per creare elementi animati. Componi scene con sfondi, adesivi e testo, poi esporta la tua creazione come GIF, video o Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">日语</span><code>ja</code><span class="counts">名称 16/30 · 副标题 17/30 · 关键词 36 字 / 88 B · 宣传文本 59/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom：動く画像メーカー<span class="arrow">→</span>GIFBloom：GIFメーカー</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>ステッカー・Live Photo・切り抜き<span class="arrow">→</span>動画切り抜き・Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">形式変換,GIF,動く写真,背景透過,コラージュ,スタンプ,ループ,編集<span class="arrow">→</span>形式変換,GIF,動く写真,背景透過,コラージュ,スタンプ,ループ,編集</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>4種類の個性豊かなフォントが登場。キャンバス上でテキストを追加・編集できます。<span class="arrow">→</span>動画やLive Photoから人物を切り抜いて動く素材に。背景、ステッカー、文字を加えて、GIFや動画に書き出せます。</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>動画やLive Photoから動く切り抜きを作り、GIFスタンプやオリジナルの動くシーンを作成できます。LINEなどのアプリで共有できます。<span class="arrow">→</span>動画やLive Photoから人物を切り抜き、動く素材を作成。背景、ステッカー、文字を重ねてシーンを仕上げ、GIF、動画、Live Photoとして書き出せます。</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">韩语</span><code>ko</code><span class="counts">名称 17/30 · 副标题 20/30 · 关键词 41 字 / 97 B · 宣传文本 73/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: GIF 만들기<span class="arrow">→</span>GIFBloom: GIF 만들기</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>스티커, Live Photo, 배경 제거<span class="arrow">→</span>영상 인물 컷아웃·Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">형식 변환,GIF,움직이는 사진,배경 제거,스티커,콜라주,프레임,애니메이션<span class="arrow">→</span>형식 변환,GIF,움직이는 사진,배경 제거,스티커,콜라주,프레임,애니메이션</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>개성 있는 글꼴 4종을 만나보세요. 캔버스에서 바로 텍스트를 추가하고 편집할 수 있습니다.<span class="arrow">→</span>영상이나 Live Photo에서 인물을 움직이는 컷아웃으로 만드세요. 배경, 스티커, 텍스트를 더해 GIF나 동영상으로 내보내세요.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>동영상과 Live Photo에서 움직이는 컷아웃을 만들어 GIF 스티커와 나만의 장면을 구성하세요. 카카오톡 등 다른 앱으로 공유할 수 있습니다.<span class="arrow">→</span>영상이나 Live Photo에서 인물을 움직이는 컷아웃으로 만드세요. 배경, 스티커, 텍스트를 더해 장면을 구성하고 GIF, 동영상 또는 Live Photo로 내보낼 수 있습니다.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">巴西葡萄牙语</span><code>pt-BR</code><span class="counts">名称 24/30 · 副标题 30/30 · 关键词 88 字 / 88 B · 宣传文本 121/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: Criar GIF<span class="arrow">→</span>GIFBloom: Criador de GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Live Photo, adesivos e recorte<span class="arrow">→</span>Recortes de vídeo e Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">conversor formatos,foto animada,figurinhas,colagem,remover fundo,moldura,retrato,efeitos<span class="arrow">→</span>conversor formatos,foto animada,figurinhas,colagem,remover fundo,moldura,retrato,efeitos</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Dê mais personalidade às suas criações com quatro novas fontes e edite o texto direto na tela.<span class="arrow">→</span>Recorte pessoas de vídeos ou Live Photos e crie cenas animadas com fundos, figurinhas e texto. Exporte como GIF ou vídeo.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Transforme vídeos e Live Photos em recortes animados para criar GIFs e stickers personalizados, e compartilhe pelo WhatsApp e outros aplicativos.<span class="arrow">→</span>Recorte pessoas de vídeos ou Live Photos para criar elementos animados. Combine fundos, figurinhas e texto e exporte sua criação como GIF, vídeo ou Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">俄语</span><code>ru</code><span class="counts">名称 22/30 · 副标题 29/30 · 关键词 41 字 / 77 B · 宣传文本 134/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: GIF-анимация<span class="arrow">→</span>GIFBloom: Создание GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Live Photo, стикеры, вырезка<span class="arrow">→</span>Вырезки из видео и Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">конвертер форматов,GIF,анимация фото,стикеры,коллаж,рамки<span class="arrow">→</span>конвертер форматов,GIF,анимация фото,стикеры,коллаж,рамки</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Добавьте выразительности своим работам: четыре новых шрифта и редактирование текста прямо на холсте.<span class="arrow">→</span>Вырезайте людей из видео и Live Photo, создавайте анимированные сцены с фоном, стикерами и текстом и экспортируйте их в GIF или видео.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Превращайте видео и Live Photo в движущиеся вырезки для создания GIF-стикеров и собственных сцен, а затем делитесь ими через Telegram и другие приложения.<span class="arrow">→</span>Вырезайте людей из видео и Live Photo, чтобы создавать анимированные элементы. Добавляйте фон, стикеры и текст, а затем экспортируйте работу в GIF, видео или Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">泰语</span><code>th</code><span class="counts">名称 19/30 · 副标题 27/30 · 关键词 31 字 / 89 B · 宣传文本 115/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: สร้าง GIF<span class="arrow">→</span>GIFBloom: สร้าง GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>สติกเกอร์ Live Photo ตัดภาพ<span class="arrow">→</span>ตัดคนจากวิดีโอ · Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">แปลงรูปแบบ,GIF,ภาพเคลื่อนไหว,โปร่งใส,สติกเกอร์,ภาพตัดปะ<span class="arrow">→</span>แปลงรูปแบบ,GIF,ภาพเคลื่อนไหว,โปร่งใส,สติกเกอร์,ภาพตัดปะ</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>เพิ่มสไตล์ให้ผลงานด้วยฟอนต์ใหม่ 4 แบบ เพิ่มและแก้ไขข้อความบนผืนงานได้โดยตรง<span class="arrow">→</span>ตัดคนจากวิดีโอหรือ Live Photo ให้เป็นภาพเคลื่อนไหว เพิ่มพื้นหลัง สติกเกอร์ และข้อความ แล้วส่งออกเป็น GIF หรือวิดีโอ</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>เปลี่ยนวิดีโอและ Live Photo เป็นภาพตัดแยกแบบเคลื่อนไหว เพื่อสร้าง GIF และสติกเกอร์ของคุณเอง แล้วแชร์ผ่าน LINE และแอปอื่นๆ ได้<span class="arrow">→</span>ตัดคนจากวิดีโอหรือ Live Photo ให้เป็นภาพเคลื่อนไหว จัดวางร่วมกับพื้นหลัง สติกเกอร์ และข้อความ แล้วส่งออกเป็น GIF วิดีโอ หรือ Live Photo</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">土耳其语</span><code>tr</code><span class="counts">名称 21/30 · 副标题 29/30 · 关键词 84 字 / 96 B · 宣传文本 149/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: GIF Oluştur<span class="arrow">→</span>GIFBloom: GIF Oluştur</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Çıkartma, Live Photo, kesme<span class="arrow">→</span>Video kesitleri ve Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">biçim dönüştürme,GIF,animasyonlu fotoğraf,çıkartma,kolaj,portre,filtre,döngü,çerçeve<span class="arrow">→</span>biçim dönüştürme,GIF,animasyonlu fotoğraf,çıkartma,kolaj,portre,filtre,döngü,çerçeve</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Dört yeni yazı tipiyle tasarımlarınıza karakter katın. Metni doğrudan tuvalde ekleyip düzenleyin.<span class="arrow">→</span>Videolardan veya Live Photo’lardan kişileri hareketli kesitlere dönüştürün. Arka plan, çıkartma ve metin ekleyip GIF ya da video olarak dışa aktarın.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Videoları ve Live Photo’ları hareketli kesitlere dönüştürerek GIF ve kişisel çıkartmalar oluştur, ardından WhatsApp ve diğer uygulamalarla paylaş.<span class="arrow">→</span>Videolardan veya Live Photo’lardan kişileri hareketli kesitlere dönüştürün. Arka plan, çıkartma ve metinlerle sahneler oluşturup GIF, video veya Live Photo olarak dışa aktarın.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">越南语</span><code>vi</code><span class="counts">名称 21/30 · 副标题 23/30 · 关键词 72 字 / 96 B · 宣传文本 115/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom: Tạo GIF<span class="arrow">→</span>GIFBloom: Tạo ảnh GIF</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>Nhãn dán, Live Photo, tách nền<span class="arrow">→</span>Tách người · Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">chuyển đổi định dạng,GIF,ghép ảnh,hoạt hình,khung hình,ảnh động,nhãn dán<span class="arrow">→</span>chuyển đổi định dạng,GIF,ghép ảnh,hoạt hình,khung hình,ảnh động,nhãn dán</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>Thêm cá tính cho tác phẩm với bốn phông chữ mới. Thêm và chỉnh sửa văn bản ngay trên canvas.<span class="arrow">→</span>Tách người từ video hoặc Live Photo để tạo hình động. Thêm nền, nhãn dán và văn bản, rồi xuất thành GIF hoặc video.</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>Biến video và Live Photo thành phần cắt chuyển động để tạo GIF và sticker của riêng bạn, rồi chia sẻ qua Zalo và các ứng dụng khác.<span class="arrow">→</span>Tách người từ video hoặc Live Photo để tạo các lớp chuyển động. Kết hợp với nền, nhãn dán và văn bản, rồi xuất tác phẩm thành GIF, video hoặc Live Photo.</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">简体中文</span><code>zh-Hans</code><span class="counts">名称 14/30 · 副标题 18/30 · 关键词 29 字 / 75 B · 宣传文本 54/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom：动图生成<span class="arrow">→</span>GIFBloom：GIF制作</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>苹果贴纸，视频转Live Photo，转动图，抠图<span class="arrow">→</span>视频人物抠图与 Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">格式转换,长动态照片,长Live Photo,动态照片,GIF,动图,人物抠图,去背景,表情包,剪影,拼贴,照片动画,透明素材<span class="arrow">→</span>格式转换,长动态照片,长Live Photo,动态照片,GIF,动图,人物抠图,去背景,表情包,剪影,拼贴,照片动画,透明素材</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>新增 4 款艺术字体，直接在画布预览中添加和编辑文字，让每一处创作更有个性。<span class="arrow">→</span>从视频或 Live Photo 中提取动态人物，叠加背景、贴纸和文字，制作分层动图，并导出 GIF 或视频。</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>GIFBloom 是一款用于制作 GIF 动态表情和视频抠图的工具。将视频或 Live Photo 中的人物提取为动态剪影，再把剪影、背景、贴纸和文字组合成自己的动态作品，导出后可通过微信、iMessage 等应用分享。<span class="arrow">→</span>从视频或 Live Photo 中提取动态人物，制作透明剪影。叠加背景、贴纸和文字，合成分层作品，再导出为 GIF、视频或 Live Photo。</p></section>
+      </div>
+    </details><details class="locale">
+      <summary><span class="locale-name">繁体中文</span><code>zh-Hant</code><span class="counts">名称 15/30 · 副标题 18/30 · 关键词 33 字 / 81 B · 宣传文本 52/170</span></summary>
+      <div class="fields">
+        <section><h3>名称 <small>1.08 → 1.10</small></h3><p>GIFBloom：動圖製作<span class="arrow">→</span>GIFBloom：GIF 製作</p></section>
+        <section><h3>副标题 <small>1.08 → 1.10</small></h3><p>蘋果貼圖，影片轉Live Photo，轉GIF，去背<span class="arrow">→</span>影片人物去背與 Live Photo</p></section>
+        <section><h3>关键词 <small>1.08 → 1.10</small></h3><p class="copy">格式轉換,動態照片,去背,剪輯,拼貼,貼圖,動畫,動圖,畫框,濾鏡<span class="arrow">→</span>格式轉換,動態照片,去背,剪輯,拼貼,貼圖,動畫,動圖,畫框,濾鏡</p><p class="hint">以 1.09 为底稿；按 AsoBeast 最大差距调整英文关键词并清理可确认的重复项。未显示此 locale 的逐词趋势，因此其余词不作猜测性替换。</p></section>
+        <section><h3>宣传文本 <small>1.08 → 1.10</small></h3><p>新增 4 款藝術字型，直接在畫布預覽中新增及編輯文字，讓每件作品更具個性。<span class="arrow">→</span>從影片或 Live Photo 擷取動態人物，搭配背景、貼圖和文字製作分層動畫，並匯出 GIF 或影片。</p></section>
+        <section><h3>描述首段 <small>1.08 → 1.10</small></h3><p>GIFBloom 是一款用來製作 GIF 動態貼圖和影片去背的工具。將影片或 Live Photo 中的人物擷取成動態剪影，再搭配背景、貼圖和文字，匯出後可透過 LINE、iMessage 等 App 分享。<span class="arrow">→</span>從影片或 Live Photo 擷取動態人物，製作透明剪影。搭配背景、貼圖和文字合成分層作品，再匯出為 GIF、影片或 Live Photo。</p></section>
+      </div>
+    </details>
+</section>
+<section class="block"><h2>Fastlane 文件状态</h2>
+<ul><li>新增 <code>fastlane/metadata/1.10/</code>，包含 17 个本地化商店页面。</li><li>保留 1.08 的 support、privacy、marketing URL、copyright 与分类字段。</li><li>不包含 <code>release_notes.txt</code>，等待真实 1.10 功能确认。</li><li>没有修改 Fastlane 默认商店版本，没有调用上传或提交 lane。</li></ul>
+</section>
+</main></body></html>

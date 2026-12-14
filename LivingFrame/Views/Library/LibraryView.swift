@@ -15,28 +15,34 @@ private struct VideoRangeSelection {
 
 struct LibraryView: View {
     private enum MediaWorkflow: String, Identifiable {
+        case cutoutMode
         case dynamicCutout
         case staticSticker
         case livePhoto
         case video
+        case gif
 
         var id: String { rawValue }
 
         var title: LocalizedStringKey {
             switch self {
+            case .cutoutMode: "剪影"
             case .dynamicCutout: "动态剪影"
             case .staticSticker: "静态贴纸"
             case .livePhoto: "转为 Live Photo"
             case .video: "转为视频"
+            case .gif: "转为 GIF"
             }
         }
 
         var pickerFilter: PHPickerFilter {
             switch self {
+            case .cutoutMode: .any(of: [.videos, .livePhotos, .images])
             case .dynamicCutout: .any(of: [.videos, .livePhotos])
             case .staticSticker: .any(of: [.videos, .livePhotos, .images])
             case .livePhoto: .any(of: [.videos, .playbackStyle(.imageAnimated)])
             case .video: .any(of: [.livePhotos, .playbackStyle(.imageAnimated)])
+            case .gif: .any(of: [.videos, .livePhotos])
             }
         }
     }
@@ -68,10 +74,9 @@ struct LibraryView: View {
     /// 单击素材打开的详情页（nil = 不显示）
     @State private var menuClip: SegmentedClip?
     @State private var clipDeletionAlert: ClipDeletionAlert?
-    /// 记录当前打开相册选择器的剪影类型，动态剪影与静态贴纸分别从独立入口进入。
+    /// 记录剪影选择页当前选中的动态/静态标签。
     @State private var pendingExtractKind: ExtractKind = .live
-    @State private var dynamicCutoutSymbolAnimation = 0
-    @State private var staticStickerSymbolAnimation = 0
+    @State private var cutoutSymbolAnimation = 0
     @State private var liveConversionSymbolAnimation = 0
     @State private var videoConversionSymbolAnimation = 0
     @State private var pickerAvailableWidth: CGFloat = 0
@@ -81,6 +86,7 @@ struct LibraryView: View {
     @State private var pendingSubjectSelection: PendingSubjectSelection?
     /// 在 Vision 分析前先让用户圈出大致范围，减少后续主体选择的歧义。
     @State private var pendingSubjectRegionSelection: PendingSubjectRegionSelection?
+    @State private var pendingVideoFrameSelection: PendingVideoFrameSelection?
     /// 当前批量提取的队列位置；提取仍串行执行以控制内存占用。
     @State private var extractionQueuePosition: Int?
     @State private var extractionQueueTotal = 0
@@ -123,6 +129,14 @@ struct LibraryView: View {
             self.confirmTitle = confirmTitle
             self.resume = resume
         }
+    }
+
+    private struct PendingVideoFrameSelection: Identifiable {
+        let id = UUID()
+        let url: URL
+        let name: String
+        let duration: TimeInterval
+        var resume: (TimeInterval?) -> Void
     }
 
     private final class PendingConversionPreview: Identifiable {
@@ -311,12 +325,16 @@ struct LibraryView: View {
                     workflowPickerItems.removeAll()
                     activeWorkflow = workflow
                     switch workflow {
+                    case .cutoutMode:
+                        break
                     case .dynamicCutout, .staticSticker:
                         handleExtractionSelection(selectedItems)
                     case .livePhoto:
                         handleConversionSelection(selectedItems, target: .livePhoto)
                     case .video:
                         handleConversionSelection(selectedItems, target: .video)
+                    case .gif:
+                        handleConversionSelection(selectedItems, target: .gif)
                     }
                 }
             }
@@ -433,9 +451,11 @@ struct LibraryView: View {
         pendingClipBatchPreview = nil
         workflowPickerItems.removeAll()
         switch workflow {
+        case .cutoutMode:
+            clearExtractionError()
         case .dynamicCutout, .staticSticker:
             clearExtractionError()
-        case .livePhoto, .video:
+        case .livePhoto, .video, .gif:
             conversionErrorMessage = nil
         }
         pendingPickerWorkflow = workflow
@@ -452,6 +472,10 @@ struct LibraryView: View {
             pendingVideoRange = nil
             request.resume(nil)
         }
+        if let request = pendingVideoFrameSelection {
+            pendingVideoFrameSelection = nil
+            request.resume(nil)
+        }
         if let request = pendingSubjectSelection {
             pendingSubjectSelection = nil
             request.resume(nil, nil)
@@ -465,7 +489,38 @@ struct LibraryView: View {
 
     private func mediaWorkflowCover(for workflow: MediaWorkflow) -> some View {
         Group {
-            if let request = pendingVideoRange {
+            if workflow == .cutoutMode {
+                cutoutModePicker
+            } else if let request = pendingVideoFrameSelection {
+                VideoFrameSelectionView(
+                    url: request.url,
+                    name: request.name,
+                    duration: request.duration,
+                    onCancel: {
+                        pendingVideoFrameSelection = nil
+                        request.resume(nil)
+                    },
+                    onConfirm: { time in
+                        pendingVideoFrameSelection = nil
+                        request.resume(time)
+                    }
+                )
+            } else if let request = pendingVideoRange, workflow == .gif {
+                MediaSegmentSelectionView(
+                    url: request.url,
+                    name: request.name,
+                    duration: request.duration,
+                    onCancel: {
+                        pendingVideoRange = nil
+                        workflowPickerItems.removeAll()
+                        request.resume(nil)
+                    },
+                    onConfirm: { selection in
+                        pendingVideoRange = nil
+                        request.resume(selection)
+                    }
+                )
+            } else if let request = pendingVideoRange {
                 VideoRangePickerView(
                     url: request.url,
                     name: request.name,
@@ -562,6 +617,54 @@ struct LibraryView: View {
         }
     }
 
+    private var cutoutModePicker: some View {
+        NavigationStack {
+            VStack(spacing: 22) {
+                Picker("剪影", selection: $pendingExtractKind) {
+                    Text("动态").tag(ExtractKind.live)
+                        .accessibilityIdentifier("library-cutout-clip-mode")
+                    Text("静态").tag(ExtractKind.static)
+                        .accessibilityIdentifier("library-cutout-frame-mode")
+                }
+                .pickerStyle(.segmented)
+
+                VStack(spacing: 12) {
+                    Image(systemName: pendingExtractKind == .live ? "livephoto" : "photo")
+                        .font(.system(size: 32, weight: .medium))
+                        .foregroundStyle(LF.gold)
+                    Text(pendingExtractKind == .live ? "动态剪影" : "静态剪影")
+                        .font(.title3.weight(.semibold))
+                    Text(pendingExtractKind == .live ? "选择视频或 Live Photo" : "选择视频、Live Photo 或照片")
+                        .font(.subheadline)
+                        .foregroundStyle(LF.textSecondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                Button("生成剪影") {
+                    let workflow: MediaWorkflow = pendingExtractKind == .live
+                        ? .dynamicCutout
+                        : .staticSticker
+                    activeWorkflow = nil
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(300))
+                        beginWorkflow(workflow)
+                    }
+                }
+                .lfActionButtonStyle(.primary)
+            }
+            .padding(20)
+            .navigationTitle("剪影")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { activeWorkflow = nil }
+                }
+            }
+            .magicBackground()
+        }
+    }
+
     private func mediaWorkflowProgress(for workflow: MediaWorkflow) -> some View {
         let isExtraction = workflow == .dynamicCutout || workflow == .staticSticker
         let errorMessage = isExtraction ? loadErrorMessage : conversionErrorMessage
@@ -637,10 +740,10 @@ struct LibraryView: View {
                 columns: pickerColumns,
                 spacing: 12
             ) {
-                extractionPickerControl(kind: .live)
-                extractionPickerControl(kind: .static)
+                extractionPickerControl
                 liveConversionPickerControl
                 videoConversionPickerControl
+                gifConversionPickerControl
             }
         }
         .onGeometryChange(for: CGFloat.self) { proxy in
@@ -667,40 +770,26 @@ struct LibraryView: View {
         }
     }
 
-    @ViewBuilder
-    private func extractionPickerControl(kind: ExtractKind) -> some View {
-        let isDynamic = kind == .live
-        let title: LocalizedStringKey = isDynamic ? "动态剪影" : "静态贴纸"
-        let button = Button {
-            pendingExtractKind = kind
-            if isDynamic {
-                dynamicCutoutSymbolAnimation += 1
-            } else {
-                staticStickerSymbolAnimation += 1
-            }
-            beginWorkflow(isDynamic ? .dynamicCutout : .staticSticker)
+    private var extractionPickerControl: some View {
+        let title: LocalizedStringKey = "剪影"
+        return Button {
+            cutoutSymbolAnimation += 1
+            activeWorkflow = .cutoutMode
         } label: {
             conversionActionCard(
                 title: title,
                 subtitle: nil,
-                systemImage: isDynamic ? "scissors" : "wand.and.outline",
+                systemImage: "person.crop.rectangle",
                 compact: !usesDuoNarrowPickerLayout,
-                symbolAnimation: isDynamic
-                    ? dynamicCutoutSymbolAnimation
-                    : staticStickerSymbolAnimation
+                symbolAnimation: cutoutSymbolAnimation
             )
         }
         .lfAnimatedPlainButtonStyle()
         .disabled(isMediaBusy)
-        .accessibilityIdentifier(isDynamic ? "library-extraction-entry" : "library-static-cutout-entry")
+        .accessibilityIdentifier("library-extraction-entry")
         .accessibilityLabel(title)
-        .accessibilityHint(isDynamic ? "选择视频或 Live Photo" : "选择照片、Live Photo 或视频的首帧")
-
-        if isDynamic {
-            button.accessibilityFocused($extractionEntryFocused)
-        } else {
-            button
-        }
+        .accessibilityHint("选择动态或静态剪影")
+        .accessibilityFocused($extractionEntryFocused)
     }
 
     private var liveConversionPickerControl: some View {
@@ -741,6 +830,24 @@ struct LibraryView: View {
         .accessibilityIdentifier("library-convert-video-entry")
         .accessibilityLabel("转为视频")
         .accessibilityHint("从相册选择 Live Photo 或 GIF")
+    }
+
+    private var gifConversionPickerControl: some View {
+        Button {
+            beginWorkflow(.gif)
+        } label: {
+            conversionActionCard(
+                title: "转为 GIF",
+                subtitle: nil,
+                systemImage: "photo.on.rectangle.angled",
+                compact: !usesDuoNarrowPickerLayout
+            )
+        }
+        .lfAnimatedPlainButtonStyle()
+        .disabled(isMediaBusy)
+        .accessibilityIdentifier("library-convert-gif-entry")
+        .accessibilityLabel("转为 GIF")
+        .accessibilityHint("从相册选择视频或 Live Photo")
     }
 
     private func conversionActionCard(
@@ -858,7 +965,11 @@ struct LibraryView: View {
         conversionErrorMessage = nil
         conversionProgress = 0
         conversionTarget = target
-        conversionTitle = target == .livePhoto ? "正在转换为 Live Photo" : "正在转换为视频"
+        switch target {
+        case .livePhoto: conversionTitle = "正在转换为 Live Photo"
+        case .video: conversionTitle = "正在转换为视频"
+        case .gif: conversionTitle = "正在转换为 GIF"
+        }
         isConverting = true
         // 相册素材可能需要先从 iCloud 下载；未知百分比时显示转圈。
         isDownloading = true
@@ -895,7 +1006,23 @@ struct LibraryView: View {
                 do {
                     let sourceRange: ClosedRange<TimeInterval>?
                     var livePhotoMaximumDuration = MediaConversionService.defaultLivePhotoMaximumDuration
-                    if target == .livePhoto,
+                    if target == .gif,
+                       isVideoConversionSource(source.fileExtension) {
+                        let duration = await videoDuration(of: source.url)
+                        let selection: VideoRangeSelection? = await withCheckedContinuation { continuation in
+                            pendingVideoRange = PendingVideoRange(
+                                url: source.url,
+                                name: source.name,
+                                duration: duration,
+                                maxDuration: duration,
+                                confirmTitle: "生成 GIF"
+                            ) { selectedSelection in
+                                continuation.resume(returning: selectedSelection)
+                            }
+                        }
+                        guard let selection else { continue }
+                        sourceRange = selection.range
+                    } else if target == .livePhoto,
                        isVideoConversionSource(source.fileExtension) {
                         let duration = await videoDuration(of: source.url)
                         if duration > MediaConversionService.defaultLivePhotoMaximumDuration {
@@ -1116,6 +1243,20 @@ struct LibraryView: View {
             }
             LogStore.log("xdz.convert.source.ready target=video ext=\(conversionSource.fileExtension) url=\(conversionSource.url.path)")
             return conversionSource
+
+        case .gif:
+            LogStore.log("xdz.convert.source.branch livePhoto-or-video target=gif")
+            if let livePhoto = await loadLivePhoto(item: item, includingStillImage: false),
+               let conversionSource = livePhoto.conversionSource {
+                return conversionSource
+            }
+            guard types.contains(where: { $0.conforms(to: .movie) }),
+                  let movie = await loadMovie(item: item),
+                  let conversionSource = movie.conversionSource else {
+                LogStore.log("xdz.convert.source.fail target=gif reason=notLivePhotoOrMovie")
+                return nil
+            }
+            return conversionSource
         }
     }
 
@@ -1156,6 +1297,11 @@ struct LibraryView: View {
             return NSLocalizedString(
                 "转为视频只支持 Live Photo 和 GIF，请重新选择动态素材。",
                 comment: "Video conversion input restriction"
+            )
+        case .gif:
+            return NSLocalizedString(
+                "转为 GIF 只支持视频或 Live Photo，请重新选择动态素材。",
+                comment: "GIF conversion input restriction"
             )
         }
     }
@@ -1369,7 +1515,18 @@ struct LibraryView: View {
                             failedKinds.append(kind)
                         }
                     case .static:
-                        if let cgImage = await firstFrame(of: url, stillURL: stillURL) {
+                        let duration = await videoDuration(of: url)
+                        let selectedTime: TimeInterval? = await withCheckedContinuation { continuation in
+                            pendingVideoFrameSelection = PendingVideoFrameSelection(
+                                url: url,
+                                name: name,
+                                duration: duration
+                            ) { time in
+                                continuation.resume(returning: time)
+                            }
+                        }
+                        guard let selectedTime else { continue }
+                        if let cgImage = await firstFrame(of: url, stillURL: nil, at: selectedTime) {
                             let extractedClip = await extractPhotoSource(cgImage: cgImage, name: name)
                             if let extractedClip {
                                 extractedCount += 1
@@ -1875,7 +2032,9 @@ struct LibraryView: View {
     private var conversionCard: some View {
         SectionCard(verbatimTitle: conversionTarget == .livePhoto
             ? NSLocalizedString("正在转换为 Live Photo", comment: "Live Photo conversion progress title")
-            : NSLocalizedString("正在转换为视频", comment: "Video conversion progress title")) {
+            : (conversionTarget == .gif
+                ? NSLocalizedString("正在转换为 GIF", comment: "GIF conversion progress title")
+                : NSLocalizedString("正在转换为视频", comment: "Video conversion progress title"))) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     ProgressView(value: conversionProgress)
@@ -3098,6 +3257,289 @@ private struct VisionInitialRegionPickerView: View {
         }
     }
 }
+private struct VideoFrameSelectionView: View {
+    let url: URL
+    let name: String
+    let duration: TimeInterval
+    let onCancel: () -> Void
+    let onConfirm: (TimeInterval) -> Void
+
+    @State private var selectedTime: TimeInterval = 0
+    @State private var videoAspectRatio: CGFloat = 16.0 / 9.0
+    @State private var player: AVPlayer
+
+    init(
+        url: URL,
+        name: String,
+        duration: TimeInterval,
+        onCancel: @escaping () -> Void,
+        onConfirm: @escaping (TimeInterval) -> Void
+    ) {
+        self.url = url
+        self.name = name
+        self.duration = max(duration, 0.1)
+        self.onCancel = onCancel
+        self.onConfirm = onConfirm
+        _player = State(initialValue: AVPlayer(url: url))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("拖动时间轴，选择要生成剪影的画面")
+                            .font(.headline)
+                        Text(name)
+                            .font(.caption)
+                            .foregroundStyle(LF.textSecondary)
+                            .lineLimit(1)
+                    }
+
+                    Slider(value: $selectedTime, in: 0...duration)
+                        .accessibilityLabel("选择视频帧时间")
+                        .accessibilityIdentifier("video-frame-time-slider")
+
+                    HStack {
+                        Text("所选画面")
+                        Spacer()
+                        Text(timestamp(selectedTime))
+                            .monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(LF.textSecondary)
+
+                    VideoPlayer(player: player)
+                        .aspectRatio(videoAspectRatio, contentMode: .fit)
+                        .frame(maxWidth: .infinity)
+                        .background(.black)
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .padding(20)
+            }
+            .lfNavigationTitle("选择某一帧")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(action: onCancel) {
+                        Image(systemName: "xmark")
+                            .font(.headline.weight(.semibold))
+                    }
+                    .lfAnimatedPlainButtonStyle()
+                    .accessibilityLabel("取消")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button {
+                        onConfirm(selectedTime)
+                    } label: {
+                        Image(systemName: "checkmark")
+                            .font(.headline.weight(.semibold))
+                    }
+                    .lfAnimatedPlainButtonStyle()
+                    .accessibilityLabel("使用这一帧")
+                }
+            }
+            .magicBackground()
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarBackground(LF.background.opacity(0.94), for: .navigationBar)
+        }
+        .onChange(of: selectedTime) { _, time in
+            player.pause()
+            player.currentItem?.cancelPendingSeeks()
+            player.seek(
+                to: CMTime(seconds: time, preferredTimescale: 600),
+                toleranceBefore: .zero,
+                toleranceAfter: .zero
+            )
+        }
+        .task(id: url) {
+            await loadVideoAspectRatio()
+        }
+        .onDisappear {
+            player.pause()
+            player.currentItem?.cancelPendingSeeks()
+        }
+    }
+
+    private func timestamp(_ value: TimeInterval) -> String {
+        String.localizedStringWithFormat(
+            NSLocalizedString("%d:%04.1f", comment: "Selected frame timestamp"),
+            Int(max(value, 0)) / 60,
+            max(value, 0).truncatingRemainder(dividingBy: 60)
+        )
+    }
+
+    private func loadVideoAspectRatio() async {
+        let asset = AVURLAsset(url: url)
+        guard let tracks = try? await asset.loadTracks(withMediaType: .video),
+              let track = tracks.first,
+              let naturalSize = try? await track.load(.naturalSize),
+              let preferredTransform = try? await track.load(.preferredTransform) else {
+            return
+        }
+        let transformedSize = naturalSize.applying(preferredTransform)
+        let width = abs(transformedSize.width)
+        let height = abs(transformedSize.height)
+        guard width > 0, height > 0, !Task.isCancelled else { return }
+        videoAspectRatio = width / height
+    }
+}
+
+private struct MediaSegmentSelectionView: View {
+    let url: URL
+    let name: String
+    let duration: TimeInterval
+    let onCancel: () -> Void
+    let onConfirm: (VideoRangeSelection) -> Void
+
+    @State private var startTime: TimeInterval = 0
+    @State private var endTime: TimeInterval
+    @State private var videoAspectRatio: CGFloat = 16.0 / 9.0
+    @StateObject private var previewController: VideoRangePreviewController
+
+    init(
+        url: URL,
+        name: String,
+        duration: TimeInterval,
+        onCancel: @escaping () -> Void,
+        onConfirm: @escaping (VideoRangeSelection) -> Void
+    ) {
+        let safeDuration = max(duration, 0.1)
+        self.url = url
+        self.name = name
+        self.duration = safeDuration
+        self.onCancel = onCancel
+        self.onConfirm = onConfirm
+        _endTime = State(initialValue: safeDuration)
+        _previewController = StateObject(wrappedValue: VideoRangePreviewController(url: url))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("拖动时间轴，选择要转换的片段")
+                            .font(.headline)
+                        Text(name)
+                            .font(.caption)
+                            .foregroundStyle(LF.textSecondary)
+                            .lineLimit(1)
+                    }
+
+                    VideoRangeTimeline(
+                        url: url,
+                        duration: duration,
+                        startTime: $startTime,
+                        endTime: $endTime,
+                        maxDuration: duration
+                    )
+
+                    HStack(spacing: 10) {
+                        Text("已选 \(timestamp(endTime - startTime))")
+                        Spacer(minLength: 8)
+                        Text("\(timestamp(startTime)) – \(timestamp(endTime))")
+                            .monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(LF.textSecondary)
+
+                    ZStack(alignment: .center) {
+                        VideoPlayer(player: previewController.player)
+                            .aspectRatio(videoAspectRatio, contentMode: .fit)
+                            .frame(maxWidth: .infinity)
+                            .background(.black)
+                            .allowsHitTesting(false)
+
+                        Button {
+                            if previewController.isPlaying {
+                                previewController.stop()
+                            } else {
+                                previewController.preview(start: startTime, end: endTime)
+                            }
+                        } label: {
+                            ClipPreviewBadgeIcon(
+                                systemName: previewController.isPlaying ? "stop.fill" : "play.fill",
+                                backgroundStyle: .black.opacity(0.56)
+                            )
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(8)
+                        .accessibilityLabel(previewController.isPlaying ? "停止预览" : "预览选中片段")
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .padding(20)
+            }
+            .lfNavigationTitle("选择 GIF 片段")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(action: onCancel) {
+                        Image(systemName: "xmark")
+                            .font(.headline.weight(.semibold))
+                    }
+                    .lfAnimatedPlainButtonStyle()
+                    .accessibilityLabel("取消")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button {
+                        onConfirm(VideoRangeSelection(
+                            range: startTime...endTime,
+                            maximumDuration: duration
+                        ))
+                    } label: {
+                        Image(systemName: "checkmark")
+                            .font(.headline.weight(.semibold))
+                    }
+                    .lfAnimatedPlainButtonStyle()
+                    .accessibilityLabel("转换所选片段")
+                }
+            }
+            .magicBackground()
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarBackground(LF.background.opacity(0.94), for: .navigationBar)
+        }
+        .onChange(of: startTime) { _, _ in
+            if previewController.isPlaying { previewController.stop() }
+        }
+        .onChange(of: endTime) { _, _ in
+            if previewController.isPlaying { previewController.stop() }
+        }
+        .task(id: url) {
+            await loadVideoAspectRatio()
+        }
+        .onDisappear {
+            previewController.stop()
+        }
+    }
+
+    private func timestamp(_ value: TimeInterval) -> String {
+        String.localizedStringWithFormat(
+            NSLocalizedString("%d:%04.1f", comment: "Selected GIF segment timestamp"),
+            Int(max(value, 0)) / 60,
+            max(value, 0).truncatingRemainder(dividingBy: 60)
+        )
+    }
+
+    private func loadVideoAspectRatio() async {
+        let asset = AVURLAsset(url: url)
+        guard let tracks = try? await asset.loadTracks(withMediaType: .video),
+              let track = tracks.first,
+              let naturalSize = try? await track.load(.naturalSize),
+              let preferredTransform = try? await track.load(.preferredTransform) else {
+            return
+        }
+        let transformedSize = naturalSize.applying(preferredTransform)
+        let width = abs(transformedSize.width)
+        let height = abs(transformedSize.height)
+        guard width > 0, height > 0, !Task.isCancelled else { return }
+        videoAspectRatio = width / height
+    }
+}
+
 private struct VideoRangePickerView: View {
     @EnvironmentObject private var purchaseManager: PurchaseManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -3226,7 +3668,7 @@ private struct VideoRangePickerView: View {
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(LF.textSecondary)
 
-                    ZStack(alignment: .bottomLeading) {
+                    ZStack(alignment: .center) {
                         VideoPlayer(player: previewController.player)
                             .aspectRatio(videoAspectRatio, contentMode: .fit)
                             .frame(maxWidth: .infinity)
@@ -5012,6 +5454,9 @@ private struct ConversionPreviewSheet: View {
     }
 
     private var fileSizeText: String {
+        if prepared.target == .gif {
+            return NSLocalizedString("保存时生成", comment: "GIF file size will be available after saving")
+        }
         guard visibleCrop == canvasRect else {
             return NSLocalizedString("未知", comment: "Cropped output file size is not rendered until save")
         }
@@ -5061,7 +5506,7 @@ private struct ConversionPreviewSheet: View {
             .background(LF.background.ignoresSafeArea())
             .navigationTitle(didSave
                 ? LocalizedStringKey("已保存到相册")
-                : (prepared.target == .livePhoto ? LocalizedStringKey("Live Photo 预览") : LocalizedStringKey("视频预览")))
+                : conversionPreviewTitle(for: prepared.target))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -5273,9 +5718,13 @@ private struct ConversionPreviewSheet: View {
     private var informationCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             infoRow(NSLocalizedString("素材", comment: "Conversion preview source name"), value: prepared.sourceName)
-            infoRow(NSLocalizedString("类型", comment: "Conversion preview output type"), value: prepared.target == .livePhoto
-                ? "Live Photo"
-                : NSLocalizedString("视频", comment: "Video conversion output type"))
+            infoRow(NSLocalizedString("类型", comment: "Conversion preview output type"), value: {
+                switch prepared.target {
+                case .livePhoto: "Live Photo"
+                case .video: NSLocalizedString("视频", comment: "Video conversion output type")
+                case .gif: "GIF"
+                }
+            }())
             infoRow(NSLocalizedString("时长", comment: "Conversion preview duration"), value: formattedDuration(prepared.duration))
             infoRow(NSLocalizedString("画面尺寸", comment: "Conversion preview dimensions"), value: "\(Int(outputSize.width)) × \(Int(outputSize.height))")
             infoRow(NSLocalizedString("文件大小", comment: "Conversion preview file size"), value: fileSizeText)
@@ -5463,6 +5912,14 @@ private struct ConversionPreviewSheet: View {
             seconds,
             milliseconds
         )
+    }
+
+    private func conversionPreviewTitle(for target: MediaConversionService.Target) -> LocalizedStringKey {
+        switch target {
+        case .livePhoto: "Live Photo 预览"
+        case .video: "视频预览"
+        case .gif: "GIF 预览"
+        }
     }
 }
 

@@ -1,0 +1,1 @@
+Tách người từ video hoặc Live Photo để tạo hình động. Thêm nền, nhãn dán và văn bản, rồi xuất thành GIF hoặc video.

@@ -1,4 +1,5 @@
 import CoreGraphics
+import CoreImage
 import Foundation
 import ImageIO
 import LivingFrameCore
@@ -3463,8 +3464,22 @@ final class AppState: ObservableObject {
             for: clip,
             fps: max(clip.fps, 1)
         )
+        let exportColorSpace = await CompositionExportColorSpace.resolve(
+            for: composition,
+            backgroundMediaProvider: BackgroundStore.shared,
+            clipSnapshots: [clipID: clip]
+        )
         let renderedImage = await Task.detached(priority: .userInitiated) {
+            var contextOptions: [CIContextOption: Any] = [.cacheIntermediates: false]
+            if let exportColorSpace {
+                contextOptions[.workingColorSpace] = exportColorSpace.profile.workingColorSpace
+                contextOptions[.outputColorSpace] = exportColorSpace.profile.colorSpace
+            } else {
+                contextOptions[.workingColorSpace] = NSNull()
+                contextOptions[.outputColorSpace] = NSNull()
+            }
             let renderer = CompositionRenderer(
+                context: CIContext(options: contextOptions),
                 exportWatermark: watermark,
                 backgroundMediaProvider: BackgroundStore.shared
             )

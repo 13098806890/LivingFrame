@@ -1,0 +1,1 @@
+Extrae personas de vídeos o Live Photos y crea escenas animadas con fondos, stickers y texto. Exporta como GIF o vídeo.

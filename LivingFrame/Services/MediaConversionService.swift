@@ -18,6 +18,7 @@ struct MediaConversionService {
     enum Target: Equatable {
         case livePhoto
         case video
+        case gif
     }
 
     /// Holds generated files until the user saves or dismisses the preview.
@@ -242,7 +243,7 @@ struct MediaConversionService {
         switch target {
         case .livePhoto:
             duration = min(selectedDuration, allowedLivePhotoMaximumDuration)
-        case .video:
+        case .video, .gif:
             duration = selectedDuration
         }
 
@@ -254,7 +255,7 @@ struct MediaConversionService {
         // 跳过音频探测，否则某些系统版本会在 GIF 转换前抛出资源读取错误。
         let audioSourceURL: URL?
         var audioWarningMessage: String?
-        if ["mov", "mp4", "m4v"].contains(extensionName) {
+        if target != .gif, ["mov", "mp4", "m4v"].contains(extensionName) {
             do {
                 audioSourceURL = try await makeAudioSourceURL(
                     sourceURL: backgroundStore.mediaURL(named: mediaID),
@@ -316,7 +317,7 @@ struct MediaConversionService {
 
         let previewURL = temporaryURL(
             sourceName: sourceName,
-            suffix: target == .livePhoto ? "live-photo-preview" : "video-preview",
+            suffix: target == .livePhoto ? "live-photo-preview" : (target == .gif ? "gif-preview" : "video-preview"),
             fileExtension: "mov"
         )
         generatedPreviewURL = previewURL
@@ -342,6 +343,16 @@ struct MediaConversionService {
                 conversionComposition,
                 sourceName: sourceName,
                 audioSourceURL: audioSourceURL,
+                outputURL: previewURL,
+                progress: progress
+            )
+            livePhotoOutput = nil
+        case .gif:
+            LogStore.log("xdz.convert.export.begin target=gif-preview duration=\(duration) range=\(sourceStartTime)-\(sourceEndTime)")
+            try await exportVideo(
+                conversionComposition,
+                sourceName: sourceName,
+                audioSourceURL: nil,
                 outputURL: previewURL,
                 progress: progress
             )
@@ -387,6 +398,25 @@ struct MediaConversionService {
         case .livePhoto:
             guard let output = prepared.livePhotoOutput else { throw ConversionError.mediaUnavailable }
             try await saveLivePhotoToPhotoLibrary(output, sourceName: prepared.sourceName)
+        case .gif:
+            var composition = prepared.baseComposition
+            composition.cropRect = prepared.renderedCrop
+            let outputURL = temporaryURL(
+                sourceName: prepared.sourceName,
+                suffix: "converted",
+                fileExtension: "gif"
+            )
+            defer { try? FileManager.default.removeItem(at: outputURL) }
+            try await GIFExporter().export(
+                composition,
+                to: outputURL,
+                fps: 15,
+                loops: true,
+                progress: { _ in },
+                isCancelled: { Task.isCancelled }
+            )
+            try Task.checkCancellation()
+            try await saveGIFToPhotoLibrary(outputURL, sourceName: prepared.sourceName)
         }
     }
 
@@ -400,7 +430,7 @@ struct MediaConversionService {
         composition.cropRect = normalized
         let outputURL = temporaryURL(
             sourceName: prepared.sourceName,
-            suffix: prepared.target == .livePhoto ? "live-photo-cropped" : "video-cropped",
+            suffix: prepared.target == .livePhoto ? "live-photo-cropped" : (prepared.target == .gif ? "gif-cropped-preview" : "video-cropped"),
             fileExtension: "mov"
         )
         var outputTransferred = false
@@ -428,6 +458,21 @@ struct MediaConversionService {
                     warningMessage: audioStatus.warningMessage
                 )
             }
+            prepared.updateRenderedOutput(
+                url: outputURL,
+                livePhotoOutput: nil,
+                crop: normalized
+            )
+        case .gif:
+            try await exportVideo(
+                composition,
+                sourceName: prepared.sourceName,
+                audioSourceURL: nil,
+                outputURL: outputURL,
+                progress: { _ in }
+            )
+            try Task.checkCancellation()
+            guard !prepared.isDiscarded else { throw ConversionError.mediaUnavailable }
             prepared.updateRenderedOutput(
                 url: outputURL,
                 livePhotoOutput: nil,
@@ -638,6 +683,24 @@ struct MediaConversionService {
             options.uniformTypeIdentifier = UTType.quickTimeMovie.identifier
             options.originalFilename = "\(safeFileName(sourceName))-video.mov"
             request.addResource(with: .video, fileURL: submissionURL, options: options)
+        }
+    }
+
+    private func saveGIFToPhotoLibrary(_ url: URL, sourceName: String) async throws {
+        guard await requestAddOnlyAuthorization() else {
+            throw ConversionError.photoLibraryDenied
+        }
+        let submissionURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("LF-conversion-save-\(UUID().uuidString)")
+            .appendingPathExtension("gif")
+        defer { try? FileManager.default.removeItem(at: submissionURL) }
+        try FileManager.default.copyItem(at: url, to: submissionURL)
+        try await PHPhotoLibrary.shared().performChanges {
+            let request = PHAssetCreationRequest.forAsset()
+            let options = PHAssetResourceCreationOptions()
+            options.uniformTypeIdentifier = UTType.gif.identifier
+            options.originalFilename = "\(safeFileName(sourceName))-converted.gif"
+            request.addResource(with: .photo, fileURL: submissionURL, options: options)
         }
     }
 

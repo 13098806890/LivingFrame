@@ -1,0 +1,3 @@
+• Choose animated or still cutouts from one Silhouette entry. Preview videos and Live Photos to select a still frame.
+• Convert videos and Live Photos to GIF, with a preview for choosing the segment.
+• Improved color consistency in GIF, video, and Live Photo exports, and centered playback controls on segment previews.
