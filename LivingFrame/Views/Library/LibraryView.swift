@@ -638,20 +638,21 @@ struct LibraryView: View {
                         .font(.subheadline)
                         .foregroundStyle(LF.textSecondary)
                         .multilineTextAlignment(.center)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .lineLimit(2, reservesSpace: true)
 
-                Button("生成剪影") {
-                    let workflow: MediaWorkflow = pendingExtractKind == .live
-                        ? .dynamicCutout
-                        : .staticSticker
-                    activeWorkflow = nil
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(300))
-                        beginWorkflow(workflow)
+                    Button("选择素材") {
+                        let workflow: MediaWorkflow = pendingExtractKind == .live
+                            ? .dynamicCutout
+                            : .staticSticker
+                        activeWorkflow = nil
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(300))
+                            beginWorkflow(workflow)
+                        }
                     }
+                    .lfActionButtonStyle(.primary)
                 }
-                .lfActionButtonStyle(.primary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
             .padding(20)
             .navigationTitle("剪影")

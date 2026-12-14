@@ -222,6 +222,7 @@
 "素材导入失败：%d 项素材无法读取。请重新选择素材。" = "Error al importar: no se han podido leer %d recursos. Selecciónalos de nuevo.";
 "重试" = "Reintentar";
 "选择其他素材" = "Elegir otros recursos";
+"选择素材" = "Elegir contenido";
 
 /* GIFBloom Pro, StoreKit, and legal links */
 "关闭" = "Cerrar";

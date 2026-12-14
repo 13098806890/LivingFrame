@@ -222,6 +222,7 @@
 "素材导入失败：%d 项素材无法读取。请重新选择素材。" = "Nhập nội dung thất bại: không thể đọc %d mục. Hãy chọn lại nội dung.";
 "重试" = "Thử lại";
 "选择其他素材" = "Chọn nội dung khác";
+"选择素材" = "Chọn nội dung";
 
 /* GIFBloom Pro, StoreKit, and legal links */
 "关闭" = "Đóng";

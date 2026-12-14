@@ -222,6 +222,7 @@
 "素材导入失败：%d 项素材无法读取。请重新选择素材。" = "Falha ao importar mídia: não foi possível ler %d item(ns). Selecione a mídia novamente.";
 "重试" = "Tentar Novamente";
 "选择其他素材" = "Escolher Outra Mídia";
+"选择素材" = "Escolher mídia";
 
 /* GIFBloom Pro, StoreKit, and legal links */
 "关闭" = "Fechar";
