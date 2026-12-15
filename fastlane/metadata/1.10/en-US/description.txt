@@ -1,20 +1,17 @@
-Turn people in videos or Live Photos into animated cutouts. Compose them with backgrounds, stickers, and text, then export your creation as a GIF, video, or Live Photo.
+Make a GIF from a video or Live Photo. Preview the clip and choose exactly where the loop starts and ends. Keep the whole scene, cut out a person in motion, or pick a single frame for a still sticker.
 
-Create a project on one canvas:
-• Cut people out of videos and Live Photos on your device (iOS 18 or later)
-• Layer multiple cutouts; adjust position, size, rotation, order, and timing
-• Add stickers, text, backgrounds, frames, and visual effects
-• Export as GIF, transparent HEVC video, or H.264 video
-• Save projects on your device, then export to Photos or share
+Make a sticker from a single frame
+Pause on a raised eyebrow or a grin. Pick that frame in Cutouts, remove the background and add a comic outline. Switch to animated mode to keep the whole gesture.
 
-Cutout generation, composition, and export happen on your device. No account is required, and the photos and videos you select are never uploaded.
+Put friends from different clips in one scene
+Layer moving cutouts over a new background. Add text, stickers and frames, then use the timeline to decide when each person appears. Save the result as a GIF, video or Live Photo, or export a transparent HEVC video for another edit.
 
-Create animated photos, layered GIFs, and transparent video clips from your own media, then save them to Photos or share them.
+Convert between formats
+• Turn a video into a Live Photo up to 5 seconds long for free, or up to 15 seconds with GIFBloom Pro.
+• Turn a GIF into a Live Photo up to 3 seconds long.
+• Save a Live Photo or GIF as a video. Choose video to keep available audio from a Live Photo. GIFs are silent.
 
-
-Choose one person or several people to keep, draw a freeform selection when you need more control, and trim the source range before extraction. Then fine-tune each moving cutout on the timeline, including its position, scale, rotation, layer order, and timing. GIFBloom Pro supports extraction up to 15 seconds and is available with weekly, annual, or lifetime purchase options.
-
-Convert GIFs and videos to Live Photos, or export Live Photos and GIFs as standard videos. Create animated cutouts or static stickers with comic-style borders. Turn long videos into Live Photos up to 15 seconds long (up to 5 seconds free; up to 15 seconds with GIFBloom Pro).
+Cutouts, compositing and exports are processed on your device. No account is required. Save your projects locally and come back to finish them later.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://13098806890.github.io/App-Store-pages/GIFBloom/privacy-policy.html?lang=en

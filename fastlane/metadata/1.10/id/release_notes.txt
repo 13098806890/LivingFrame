@@ -1,0 +1,3 @@
+• Kini Anda bisa melihat pratinjau video atau Live Photo dan mengubah bagian yang dipilih menjadi GIF.
+• Pilih mode bergerak atau diam di layar yang sama. Dalam mode diam, pilih satu bingkai dari video atau Live Photo.
+• Warna hasil ekspor GIF, video, dan Live Photo kini lebih konsisten. Tombol putar kini berada di tengah pratinjau cuplikan.

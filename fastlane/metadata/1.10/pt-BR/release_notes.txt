@@ -1,0 +1,3 @@
+• Agora você pode visualizar vídeos e Live Photos e converter o trecho escolhido em GIF.
+• Alterne entre recortes animados e estáticos na mesma tela. No modo estático, escolha um quadro de um vídeo ou de uma Live Photo.
+• As cores ficam mais consistentes ao exportar GIFs, vídeos e Live Photos. O botão de reprodução agora fica no centro da prévia do trecho.

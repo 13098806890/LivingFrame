@@ -1,1 +1,1 @@
-Formate umwandeln,Fotoanimation,Sticker,Collage,Hintergrund entfernen,Porträt,Loop
+Fotoanimation,Formate umwandeln,Sticker,Collage,Hintergrund entfernen,Porträt,Loop,Freistellen,Texte

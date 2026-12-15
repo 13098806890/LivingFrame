@@ -1,1 +1,1 @@
-GIFBloom: GIF 만들기
+GIFBloom: 동영상으로 GIF 만들기

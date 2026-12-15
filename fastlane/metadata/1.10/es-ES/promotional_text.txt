@@ -1,1 +1,1 @@
-Extrae personas de vídeos o Live Photos y crea escenas animadas con fondos, stickers y texto. Exporta como GIF o vídeo.
+Convierte un gesto en un GIF. Elige un fragmento de un vídeo o una Live Photo, o quédate con un solo fotograma para hacer una pegatina.

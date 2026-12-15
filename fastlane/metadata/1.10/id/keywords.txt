@@ -1,1 +1,1 @@
-konversi format,animasi,kolase,stiker bergerak,potret,edit foto,background remover
+konversi format,animasi,kolase,stiker bergerak,teks,edit foto,hapus latar belakang,transparan,potong

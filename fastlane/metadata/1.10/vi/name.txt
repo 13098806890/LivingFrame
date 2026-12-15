@@ -1,1 +1,1 @@
-GIFBloom: Tạo ảnh GIF
+GIFBloom: Tạo ảnh GIF từ video

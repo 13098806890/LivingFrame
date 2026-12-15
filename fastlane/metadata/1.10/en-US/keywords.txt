@@ -1,1 +1,1 @@
-format converter,photo animation,transparent,background remover,collage,loop,live photo
+background remover,format converter,transparent,collage,animation,loop,trim,frames,editor,text,layer

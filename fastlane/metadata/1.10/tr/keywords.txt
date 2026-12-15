@@ -1,1 +1,1 @@
-biçim dönüştürme,animasyonlu fotoğraf,çıkartma,kolaj,portre,filtre,döngü,çerçeve
+arka plan silme,animasyonlu fotoğraf,çıkartma,kolaj,portre,şeffaf,döngü,çerçeve,kesme,yazılar,katman

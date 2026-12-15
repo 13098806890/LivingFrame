@@ -1,1 +1,1 @@
-convertir formatos,foto animada,stickers,quitar fondo,collage,marcos,retratos,edición
+convertir formatos,foto animada,pegatinas,quitar fondo,collage,marcos,bucle,editar,retratos,stickers

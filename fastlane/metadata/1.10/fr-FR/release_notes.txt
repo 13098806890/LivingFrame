@@ -1,0 +1,3 @@
+• Prévisualisez une vidéo ou une Live Photo et choisissez le passage à convertir en GIF.
+• Passez du détourage animé au détourage fixe au même endroit. En mode fixe, choisissez une image dans une vidéo ou une Live Photo.
+• Les couleurs sont plus homogènes à l’export en GIF, vidéo et Live Photo. Le bouton de lecture est maintenant au centre de l’aperçu du passage.

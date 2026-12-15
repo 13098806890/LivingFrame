@@ -1,0 +1,3 @@
+• Ora puoi vedere l’anteprima di un video o di una Live Photo e convertire la sequenza scelta in GIF.
+• Passa dai ritagli animati a quelli statici nella stessa schermata. In modalità statica puoi scegliere un fotogramma da un video o da una Live Photo.
+• I colori sono più uniformi nelle esportazioni in GIF, video e Live Photo. Il pulsante di riproduzione è al centro dell’anteprima della sequenza.

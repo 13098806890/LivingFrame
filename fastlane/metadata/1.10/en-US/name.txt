@@ -1,1 +1,1 @@
-GIFBloom: GIF Maker
+GIFBloom: Video to GIF Maker

@@ -1,1 +1,1 @@
-conversione formati,foto animate,sticker,collage,montaggio,ritratti,rimuovi sfondo,loop
+conversione formati,sticker,collage,montaggio,testo,rimuovi sfondo,loop,cornici,adesivi,foto animate

@@ -1,1 +1,1 @@
-Videolardan veya Live Photo’lardan kişileri hareketli kesitlere dönüştürün. Arka plan, çıkartma ve metin ekleyip GIF ya da video olarak dışa aktarın.
+Bir gülümsemeyi GIF’e dönüştürün. Video veya Live Photo’dan bir bölüm seçin ya da tek bir kareden çıkartma yapın.

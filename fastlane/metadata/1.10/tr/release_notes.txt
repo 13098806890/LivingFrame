@@ -1,0 +1,3 @@
+• Artık videoları ve Live Photo’ları önizleyip seçtiğiniz bölümü GIF’e dönüştürebilirsiniz.
+• Aynı ekranda hareketli ve sabit kesim arasında geçiş yapın. Sabit modda videodan veya Live Photo’dan tek bir kare seçebilirsiniz.
+• GIF, video ve Live Photo olarak dışa aktarırken renkler artık daha tutarlı. Oynat düğmesi klip önizlemesinin ortasına taşındı.

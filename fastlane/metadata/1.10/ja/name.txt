@@ -1,1 +1,1 @@
-GIFBloom：GIFメーカー
+GIFBloom：動画をGIFに変換

@@ -1,1 +1,1 @@
-GIFBloom: Crea GIF
+GIFBloom: Crea GIF da video

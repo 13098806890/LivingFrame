@@ -1,0 +1,3 @@
+• Wähle in der Vorschau einen Abschnitt aus einem Video oder Live Photo und wandle ihn in ein GIF um.
+• Wechsle beim Freistellen zwischen Bewegung und Standbild. Für ein Standbild kannst du ein einzelnes Bild aus einem Video oder Live Photo auswählen.
+• GIFs, Videos und Live Photos haben nach dem Export ein einheitlicheres Farbbild. Die Wiedergabetaste sitzt jetzt mittig in der Vorschau.

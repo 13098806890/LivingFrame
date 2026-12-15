@@ -1,0 +1,3 @@
+• Ahora puedes previsualizar vídeos y Live Photos y convertir el fragmento que elijas en GIF.
+• Cambia entre recortes animados y estáticos en el mismo lugar. En el modo estático puedes elegir un fotograma de un vídeo o una Live Photo.
+• Hemos reducido las diferencias de color al exportar GIF, vídeos y Live Photos. El botón de reproducción está en el centro de la vista previa del fragmento.

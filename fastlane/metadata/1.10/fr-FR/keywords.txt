@@ -1,1 +1,1 @@
-convertisseur formats,animation,stickers,collage,portrait,retouche,cadres
+photo animée,convertisseur formats,stickers,collage,portrait,boucles,montage,retouche,cadres,découpe
